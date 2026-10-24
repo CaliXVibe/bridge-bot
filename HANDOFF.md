@@ -1,12 +1,13 @@
 # HANDOFF.md
 
-Append-only notes for the next agent. Newest entries at the bottom.
+The only append log. One entry per session, newest at the bottom, headed `## YYYY-MM-DD — <SI name>`.
+Keep only the last 5 sessions; delete older entries. Current facts belong in STATE.md, not here.
+Bridge Bot adds a short `task done` note here for each finished task in tasks/.
 
 ---
 
 ## 2026-10-09 — Grok (Bridge Bot setup)
 
-- Created this repo as a private scaffold for multi-platform AI handoffs.
-- Added AGENTS.md (standing instructions), STATE.md (status snapshot), SECURITY.md (token hygiene checklist).
-- No real work has been done yet. First task is connecting each platform and completing the security checklist.
-- Owner: CaliXVibe. Public open-source template repo (made public 2026-10-10 with owner approval).
+- Scaffolded this repo for multi-platform SI handoffs from the public Bridge Bot template.
+- Added AGENTS.md (standing rules), STATE.md (canonical status), SECURITY.md (token hygiene), tasks/ (task handoff).
+- Next: connect each platform and complete the security checklist.

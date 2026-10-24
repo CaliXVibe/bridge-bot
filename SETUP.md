@@ -1,7 +1,7 @@
 # SETUP.md
 
 > Bridge Bot's full instructions, stored in the repo so the bot is disposable.
-> Any AI can read this file and run the bridge setup. The repo is the source of truth.
+> Any SI can read this file and run the bridge setup. The repo is the source of truth.
 
 ## What this bot does
 
@@ -19,6 +19,28 @@ Drafts only: nothing posts or pushes without the owner's exact yes.
 4. Draft the same connector steps for ChatGPT and Gemini — their GitHub apps or
    MCP servers — as a checklist they follow themselves.
 5. Push files only after the owner's exact yes. Never store tokens or passwords.
+6. Give the owner SI-INSTRUCTIONS.md to paste into each SI once.
+7. Turn on task handoff: a GitHub (or native Origin) push/PR trigger routine on the repo where
+   one is available, otherwise a schedule the owner picks. No webhook endpoint.
+8. Offer branch protection on `main` (block force pushes and deletions) so history stays intact.
+
+## Task handoff
+
+- Any SI writes `tasks/inbox/<name>.md` (title, from, ask, due). See tasks/README.md.
+- Bridge Bot does the work, writes `tasks/done/<same-name>.md`, removes the inbox file,
+  and appends a one-line `task done` note to HANDOFF.md.
+- Anything that posts, spends, deletes or pushes elsewhere still waits for the owner's yes.
+
+## Staleness control
+
+- STATE.md is the single canonical file: edited in place, never appended. Every line has
+  `(date, by, source, check-by)`; check-by periods by fact type are in AGENTS.md.
+- Each STATE.md change is its own commit, `STATE: <change> [by <SI>]`. Git history is the audit trail.
+- HANDOFF.md is the only append log, pruned to the last 5 sessions.
+- Bridge Bot enforces structure only: rejects appends, flags undated/unsourced lines and lines past
+  check-by (stale). Real conflicts go under "Conflicts" for the owner; Bridge Bot never resolves them.
+- Branch protection: on GitHub, Settings > Branches (or Rules > Rulesets) > add a rule for `main`
+  with force pushes and deletions blocked. Bridge Bot does this only with the owner's yes, or gives the steps.
 
 ## Platform matrix
 
@@ -53,9 +75,9 @@ Drafts only: nothing posts or pushes without the owner's exact yes.
 - If the template is newer, tell the owner: "A newer bridge template is available.
   Want me to pull the update?" — never auto-apply.
 - After pulling an update, note the new version and date in STATE.md.
-- Forks stay stable: updates are opt-in, never forced.
+- Your copy stays stable: updates are opt-in, never forced.
 
 ## Version
 
-- SETUP.md version: 1.0
+- SETUP.md version: 1.1
 - Last updated: 2026-10-09
