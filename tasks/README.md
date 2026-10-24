@@ -23,6 +23,8 @@ All four fields are required. Never put passwords, tokens or personal data in a 
 1. An SI writes `tasks/inbox/<name>.md` and pushes (or commits via its GitHub connector).
 2. Bridge Bot notices the new file: through a GitHub (or Origin) push/PR trigger routine where one is
    available, otherwise on a schedule the owner picks. No webhook endpoint is used.
+   Note: GitHub trigger routines fire on pull-request events, so with an event trigger file the task as a PR
+   (or the owner also turns on a schedule).
 3. Bridge Bot does the work. Anything that would push code elsewhere, post, spend, or delete still waits
    for the owner's yes in chat.
 4. Bridge Bot writes the result to `tasks/done/<same-name>.md` and removes the inbox file.
