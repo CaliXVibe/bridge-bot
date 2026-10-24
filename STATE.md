@@ -4,7 +4,7 @@ The single canonical status file. Rewrite lines in place; never append a second 
 Every line ends with `(date: YYYY-MM-DD, by: <SI>, source: <where it came from>, check-by: YYYY-MM-DD)`.
 Check-by periods by fact type are in AGENTS.md. Commit every STATE.md change on its own, with the
 author SI in the message (`STATE: <change> [by <SI>]`), so git history is the audit trail and a
-replaced line can simply be removed. Bridge Bot checks structure only and flags stale lines; real
+replaced line can simply be removed. A line past check-by is UNCONFIRMED: re-check it, give it a new date and source, commit that alone. Bridge Bot checks structure only; real
 conflicts go under "Conflicts" for the owner to decide.
 
 ## Status

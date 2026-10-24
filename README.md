@@ -25,7 +25,7 @@ Any SI can hand Bridge Bot a job by writing a markdown file to `tasks/inbox/` (f
 
 ## Staying current
 
-Bridge Bot checks STATE.md structure only: it rejects appends, flags undated or unsourced lines, and flags lines past their check-by date as stale. Real conflicts go to you; it never decides which fact is true. Each STATE.md change is its own commit naming the SI, so git history is the audit trail. Turn on branch protection for `main` to block force pushes.
+Bridge Bot checks STATE.md structure only: it rejects appends, flags undated or unsourced lines, and marks lines past their check-by date UNCONFIRMED (no SI relies on them until re-checked). Real conflicts go to you; it never decides which fact is true. Each STATE.md change is its own commit naming the SI, so git history is the audit trail. Turn on branch protection for `main` to block force pushes.
 
 ## Update checks
 

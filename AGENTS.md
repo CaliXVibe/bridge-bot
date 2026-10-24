@@ -11,7 +11,7 @@ This repo is a shared workspace bridged across multiple SI platforms (Grok, Chat
 1. **Read before writing.** Check STATE.md and HANDOFF.md before starting work so you know what the last agent did and what is in progress.
 2. **STATE.md is the single canonical file.** Edit lines in place; never append a second version of a fact. Every line ends with `(date: YYYY-MM-DD, by: <SI>, source: <file, URL, command or "owner in chat">, check-by: YYYY-MM-DD)`. Set check-by from the fact-type table below. Commit each STATE.md change on its own with message `STATE: <change> [by <SI>]`; git history is the audit trail, so a replaced line can be removed.
 3. **HANDOFF.md is the only append log.** Add one dated session entry (`## YYYY-MM-DD — <SI name>`) with decisions, blockers, paths, commands that worked. Keep only the last 5 sessions; delete older ones.
-4. **Bridge Bot checks structure, not truth.** It rejects appends to STATE.md, flags undated or unsourced lines, and flags lines past check-by as stale even when nothing newer exists. When two lines disagree it lists them under "Conflicts" and asks the owner. It never picks a winner, and neither should you.
+4. **Bridge Bot checks structure, not truth.** It rejects appends to STATE.md, flags undated or unsourced lines, and marks lines past check-by UNCONFIRMED even when nothing newer exists. When two lines disagree it lists them under "Conflicts" and asks the owner. It never picks a winner, and neither should you.
 5. **Task handoff.** To hand Bridge Bot a job, write `tasks/inbox/<short-name>.md` with title, from, ask, due (see tasks/README.md). Never edit `tasks/done/`; Bridge Bot writes it.
 6. **Never commit secrets.** No API keys, tokens, passwords, or personal data in repo files. Use environment variables or a secrets manager (1Password / Bitwarden) and reference them by name only.
 7. **Nothing destructive without explicit owner confirmation.** No force-pushes, deletions, or revocations unless the owner says so in chat.
@@ -36,7 +36,9 @@ This repo is a shared workspace bridged across multiple SI platforms (Grok, Chat
 | platform | connector paths, what each SI can do | 30 days |
 | stable | security policy, token review date, repo conventions | 90 days |
 
-If unsure, use the shorter period. A line past check-by is stale until someone re-checks it and updates its date.
+If unsure, use the shorter period.
+
+**Check-by is the core rule.** A line past its check-by date is UNCONFIRMED. Do not rely on an unconfirmed line until you have re-checked it and rewritten it with a new date, a new source and a new check-by. Commit that refresh on its own: `STATE: refresh <fact> [by <SI>]`.
 
 ## Platform notes
 

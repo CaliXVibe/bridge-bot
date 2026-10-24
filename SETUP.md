@@ -38,7 +38,7 @@ Drafts only: nothing posts or pushes without the owner's exact yes.
 - Each STATE.md change is its own commit, `STATE: <change> [by <SI>]`. Git history is the audit trail.
 - HANDOFF.md is the only append log, pruned to the last 5 sessions.
 - Bridge Bot enforces structure only: rejects appends, flags undated/unsourced lines and lines past
-  check-by (stale). Real conflicts go under "Conflicts" for the owner; Bridge Bot never resolves them.
+  check-by as UNCONFIRMED; an SI must re-check, re-date and re-source one (own commit) before relying on it. Real conflicts go under "Conflicts" for the owner; Bridge Bot never resolves them.
 - Branch protection: on GitHub, Settings > Branches (or Rules > Rulesets) > add a rule for `main`
   with force pushes and deletions blocked. Bridge Bot does this only with the owner's yes, or gives the steps.
 
